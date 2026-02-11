@@ -1,63 +1,131 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>—</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>—</title>
 
-<style>
-body{
-  margin:0;
-  font-family: -apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto;
-  background:#0e0e0e;
-  color:#eaeaea;
-}
+  <style>
+    :root { color-scheme: dark; }
 
-.container{
-  max-width:720px;
-  margin:80px auto;
-  padding:20px;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: rgba(255,255,255,.92);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(120,120,255,.20), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(255,120,180,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 90%, rgba(120,255,210,.14), transparent 60%),
+        #07080b;
+    }
 
-.card{
-  border:1px solid #222;
-  border-radius:14px;
-  padding:22px;
-  background:#141414;
-}
+    .wrap {
+      width: min(860px, calc(100% - 32px));
+      padding: 36px 0;
+    }
 
-a{
-  color:#eaeaea;
-  text-decoration:underline;
-  opacity:.8;
-}
+    .glass {
+      position: relative;
+      border-radius: 22px;
+      padding: 26px 22px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.10);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      overflow: hidden;
+    }
 
-.meta{
-  font-size:14px;
-  opacity:.5;
-  margin-bottom:20px;
-}
-</style>
+    /* subtle “liquid” sheen */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.20), transparent 35%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.10), transparent 40%);
+      transform: rotate(12deg);
+      opacity: .55;
+      pointer-events: none;
+    }
+
+    .content { position: relative; }
+
+    .meta {
+      font-size: 13px;
+      letter-spacing: .02em;
+      color: rgba(255,255,255,.62);
+      margin-bottom: 12px;
+    }
+
+    .text {
+      white-space: pre-wrap;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: rgba(255,255,255,.88);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.30);
+      padding-bottom: 2px;
+    }
+    a:hover { border-bottom-color: rgba(255,255,255,.65); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+    }
+  </style>
 </head>
 
 <body>
+  <main class="wrap">
+    <section class="glass" aria-label="note">
+      <div class="content">
+        <div class="meta">—</div>
 
-<div class="container">
-  <div class="card">
+        <!-- Keep this short (excerpt) to avoid republishing the full work -->
+        <p class="text">Think back to February 2020.
+If you were paying close attention, you might have noticed a few people talking about a virus spreading overseas... Then, over the course of about three weeks, the entire world changed.
 
-    <div class="meta">embedded from source</div>
+I think we're in the "this seems overblown" phase of something much, much bigger than Covid.</p>
 
-    <blockquote class="twitter-tweet" data-dnt="true">
-      <a href="https://x.com/mattshumer_/status/2021256989876109403">
-        View original post
-      </a>
-    </blockquote>
+        <div class="actions">
+          <a class="btn" href="https://shumer.dev/something-big-is-happening" target="_blank" rel="noopener noreferrer">
+            Read the full post →
+          </a>
 
-  </div>
-</div>
-
-<script async src="https://platform.twitter.com/widgets.js"></script>
-
+          <a class="btn" href="https://x.com/mattshumer_/status/2021256989876109403" target="_blank" rel="noopener noreferrer">
+            View on X →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
